@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "SHtrih Studio Lite HD Browser",
+  "version": "1.4.1",
+  "description": "Локальный растровый редактор: 8 слоёв, точная ретушь и Chat01.",
+  "action": {
+    "default_title": "Открыть ШТРИХ Studio"
+  },
+  "background": {
+    "service_worker": "open.js"
+  },
+  "host_permissions": [
+    "https://chat01.ai/*",
+    "https://files.chat01.ai/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; connect-src https://chat01.ai https://files.chat01.ai; worker-src 'self';"
+  }
+}

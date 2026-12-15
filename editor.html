@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ШТРИХ Studio · Lite HD 1.4.1</title>
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="ai.css">
+  <script type="module" src="editor.js"></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="m4 3 7 17 2-7 7-2Z"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="m14 4 5-2 3 3-3 5-8 8-5-5Z M6 14c-5 0-1 7-5 7 7 2 10-2 9-5"/></symbol>
+    <symbol id="i-soft" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="1 3"/></symbol>
+    <symbol id="i-erase" viewBox="0 0 24 24"><path d="m4 14 9-11 8 7-9 11H7l-5-5Z M8 10l8 7 M10 21h12"/></symbol>
+    <symbol id="i-dropper" viewBox="0 0 24 24"><path d="m14 4 5 5 M12 6 3 16v5h5L18 11 M14 5l3-3 5 5-3 3"/></symbol>
+    <symbol id="i-rect" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1" stroke-dasharray="3 3"/></symbol>
+    <symbol id="i-lasso" viewBox="0 0 24 24"><path d="M6 18C-4 4 17-3 21 8c3 8-10 11-15 10-6-2-5 5 0 4 5-1 3-6 1-7"/></symbol>
+    <symbol id="i-mask" viewBox="0 0 24 24"><path d="M3 4h18v16H3Z M4 19 20 5 M8 20l13-13 M3 15 15 4"/></symbol>
+    <symbol id="i-maskerase" viewBox="0 0 24 24"><path d="M3 4h18v16H3Z M7 12h10"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5c0-3 3-3 3 0v6-8c0-2 3-2 3 0v8-6c0-2 3-2 3 0v7-3c0-3 3-3 3 0v8c0 7-10 8-13 3l-5-7c-1-2 1-4 3-2l3 3"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7 M7 10h6 M10 7v6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 8c0-4 7-4 7 0 0 3-4 3-4 6 M12 17v1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18 M9 5c7-2 13 7 13 7s-1 3-5 5 M6 6c-3 2-4 6-4 6s6 10 14 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4 M12 14v3"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0 M12 14v3"/></symbol>
+  </svg>
+  <header class="topbar">
+    <a class="brand" href="#" id="brand" title="Справка ШТРИХ Studio"><span class="brand-mark">Ш</span><span><b>ШТРИХ STUDIO</b><small>LITE HD · 1.4.1 BROWSER</small></span></a>
+    <nav class="main-actions" aria-label="Проект">
+      <button id="newBtn" title="Создать новый прозрачный холст">Новый холст</button><button id="openBtn" title="Открыть проект · Ctrl+O">Открыть</button><button id="saveBtn" title="Скачать проект · Ctrl+S">Скачать проект</button><button id="importBtn" title="Импортировать изображения">Импорт</button>
+      <span class="separator"></span><button id="undoBtn" class="icon-text" aria-label="Отменить · Ctrl+Z" title="Отменить · Ctrl+Z">↶</button><button id="redoBtn" class="icon-text" aria-label="Повторить · Ctrl+Shift+Z" title="Повторить · Ctrl+Shift+Z">↷</button>
+      <button id="canvasBtn">Холст</button><button id="aiBtn" hidden>AI</button><button id="settingsBtn" hidden>Подключение</button><button id="exportBtn" class="primary">Экспортировать изображение</button>
+    </nav>
+  </header>
+  <div id="extensionWarning" class="notice">Для полноценной работы откройте редактор значком установленного расширения. При открытии обычного HTML браузер может блокировать локальные модули и загрузку Chat01.<details><summary id="installHelp">Как установить</summary><p>Распакуйте архив в постоянную папку. Откройте brave://extensions, chrome://extensions или edge://extensions, включите режим разработчика и нажмите «Загрузить распакованное расширение». Выберите папку с manifest.json, затем нажмите значок ШТРИХ Studio.</p></details></div>
+  <section class="contextbar" aria-label="Настройки инструмента">
+    <button id="mobileToolsBtn" type="button" aria-expanded="false" aria-controls="toolsPanel">Инструменты</button>
+    <span id="toolName" class="tool-name" aria-live="polite">Кисть</span><span id="toolDescription" class="tool-description">Рисование цветом на выбранном слое.</span><kbd id="toolShortcut" class="tool-shortcut">B</kbd>
+    <div id="brushOptions" class="brush-options"><label class="color-control">Цвет <input id="color" type="color" value="#22252c"></label>
+    <label>Размер <input id="brushSize" type="number" min="1" max="512" value="32" aria-label="Размер кисти в пикселях"><span>px</span></label>
+    <label>Жёсткость <input id="hardness" type="number" min="0" max="100" value="100"><span>%</span></label>
+    <label>Непрозр. <input id="brushOpacity" type="number" min="1" max="100" value="100"><span>%</span></label></div>
+    <span id="selectionInfo" class="selection-info" hidden aria-live="polite"></span>
+    <button id="deselectBtn">Снять выделение</button><button id="cropBtn" data-title="Обрезать холст по прямоугольным границам выделения">Кадрировать</button><button id="cutoutBtn" data-title="Вырезать видимую композицию по форме выделения в новый слой" hidden>Вырезать по контуру</button><button id="selectionPngBtn" data-title="Скачать выделенную форму с прозрачностью, не меняя проект" hidden>PNG выделения</button><button id="clearBtn">Очистить</button>
+  </section>
+  <div id="reviewContext" class="review-context" hidden><strong>Предпросмотр AI</strong><span>Проект не изменён. Сравните кадры и примените выбранный результат.</span><button id="reviewBack">Вернуться к слоям</button></div>
+  <main class="workspace" data-mobile-view="canvas">
+    <nav class="tools" id="toolsPanel" aria-label="Инструменты">
+      <button id="toolLabelToggle" class="tool-label-toggle" type="button" aria-label="Показать подписи инструментов" title="Показать подписи инструментов" aria-pressed="false">Подписи</button>
+      <div class="tool-group" role="group" aria-label="Навигация"><div class="tool-group-label" aria-hidden="true">Навигация</div>
+        <button data-tool="move" title="Перемещение · V" aria-label="Перемещение · V" aria-pressed="false"><svg><use href="#i-move"/></svg><span>Перемещение</span></button>
+        <button data-tool="hand" title="Рука · пробел" aria-label="Рука · пробел" aria-pressed="false"><svg><use href="#i-hand"/></svg><span>Рука</span></button>
+        <button data-tool="zoom" title="Масштаб · Alt для уменьшения" aria-label="Масштаб" aria-pressed="false"><svg><use href="#i-zoom"/></svg><span>Масштаб</span></button>
+      </div>
+      <div class="tool-group" role="group" aria-label="Рисование"><div class="tool-group-label" aria-hidden="true">Рисование</div>
+        <button data-tool="brush" title="Кисть · B" aria-label="Кисть · B" aria-pressed="true"><svg><use href="#i-brush"/></svg><span>Кисть</span></button>
+        <button data-tool="soft" title="Мягкая кисть" aria-label="Мягкая кисть" aria-pressed="false"><svg><use href="#i-soft"/></svg><span>Мягкая кисть</span></button>
+        <button data-tool="eraser" title="Ластик · E" aria-label="Ластик · E" aria-pressed="false"><svg><use href="#i-erase"/></svg><span>Ластик</span></button>
+        <button data-tool="picker" title="Пипетка · I" aria-label="Пипетка · I" aria-pressed="false"><svg><use href="#i-dropper"/></svg><span>Пипетка</span></button>
+      </div>
+      <div class="tool-group" role="group" aria-label="Выделение"><div class="tool-group-label" aria-hidden="true">Выделение</div>
+        <button data-tool="rect" title="Прямоугольное выделение" aria-label="Прямоугольное выделение" aria-pressed="false"><svg><use href="#i-rect"/></svg><span>Прямоугольник</span></button>
+        <button data-tool="lasso" title="Свободное выделение" aria-label="Свободное выделение" aria-pressed="false"><svg><use href="#i-lasso"/></svg><span>Лассо</span></button>
+      </div>
+      <div class="tool-group" role="group" aria-label="Ретушь"><div class="tool-group-label" aria-hidden="true">Ретушь</div>
+        <button data-tool="mask" title="Кисть маски · M" aria-label="Кисть маски · M" aria-pressed="false"><svg><use href="#i-mask"/></svg><span>Кисть маски</span></button>
+        <button data-tool="maskErase" title="Ластик маски" aria-label="Ластик маски" aria-pressed="false"><svg><use href="#i-maskerase"/></svg><span>Ластик маски</span></button>
+      </div>
+      <div class="tool-group" role="group" aria-label="Справка"><button id="helpBtn" class="help-tool" title="Справка" aria-label="Справка"><svg><use href="#i-help"/></svg><span>Справка</span></button></div>
+    </nav>
+    <section class="stage-column" aria-label="Рабочий холст">
+      <div class="documentbar"><input id="projectName" aria-label="Имя проекта" value="Без названия" maxlength="100"><span id="documentSize">1920 × 1080</span><span class="local-badge"><i></i>ЛОКАЛЬНО</span></div>
+      <div id="viewport" tabindex="0" aria-label="Холст. Рисование мышью или пером; колесо изменяет масштаб" aria-describedby="canvasDescription">
+        <canvas id="viewCanvas"></canvas><canvas id="overlayCanvas" aria-hidden="true"></canvas>
+        <div id="emptyHint" class="empty-hint" role="group" aria-labelledby="emptyTitle"><strong id="emptyTitle">С чего начнём?</strong><button id="emptyImportBtn" type="button" class="primary">Открыть изображение</button><button id="emptyCanvasBtn" type="button">Новый холст</button><button id="emptyOpenProjectBtn" type="button">Открыть проект</button><p>Перетащите PNG/JPEG/WebP на холст или вставьте изображение через Ctrl/Cmd+V.</p></div>
+        <div id="importedHint" class="imported-hint" role="status" aria-live="polite" hidden><span>Изображение добавлено. Выберите инструмент; Ctrl/Cmd+Z отменяет последнее действие.</span><button id="dismissImportedHint" type="button" aria-label="Закрыть подсказку">×</button></div>
+        <div id="busyIndicator" class="busy-indicator" hidden><span class="spinner"></span><span id="busyText">Обработка…</span><button id="cancelOperation" type="button" hidden>Отменить</button></div>
+      </div>
+      <div class="viewbar"><span id="pointerInfo">RGBA · 8 бит</span><div><button id="zoomOut" aria-label="Уменьшить масштаб">−</button><button id="zoomValue" title="Масштаб 100%">100%</button><button id="zoomIn" aria-label="Увеличить масштаб">+</button><button id="fitBtn">Вместить</button><button id="oneToOne">1:1</button></div></div>
+    </section>
+    <aside class="sidebar" aria-label="Слои, свойства и Chat01">
+      <div class="sidebar-tabs" role="group" aria-label="Рабочие панели"><button id="tabLayers" aria-pressed="true" aria-controls="layersPage">Слои</button><button id="tabAI" aria-pressed="false" aria-controls="aiPanel">AI <span id="aiTabCount" hidden></span></button></div>
+      <div id="layersPage">
+      <section class="layers-section">
+        <div class="panel-heading"><h2>Слои</h2><span id="layerCounter">1 / 8</span><button id="addLayer" aria-label="Добавить пустой слой" title="Добавить пустой слой">+</button></div>
+        <div class="layer-actions"><button id="showAll">Показать все</button><button id="onlyActive">Только выбранный</button><span id="visibleCounter">Видимы: 1 из 1</span></div>
+        <div id="layerList" role="list" aria-label="Слои сверху вниз"></div>
+        <div class="layer-actions bottom"><button id="layerUp" aria-label="Переместить слой вверх" title="Выше">↑</button><button id="layerDown" aria-label="Переместить слой вниз" title="Ниже">↓</button><button id="duplicateLayer">Копия</button><button id="mergeLayer">Объединить</button><button id="deleteLayer" aria-label="Удалить слой" title="Удалить слой">×</button></div>
+      </section>
+      <section class="properties">
+        <div id="hiddenNotice" class="inline-notice" hidden>Слой скрыт <button id="revealActive">Показать</button></div>
+        <div id="lockedNotice" class="inline-notice" hidden>Слой заблокирован. Снимите замок для редактирования.</div>
+        <label class="full-label">Имя слоя<input id="layerName" maxlength="100"></label>
+        <div class="two-col"><label>Непрозрачность<input id="layerOpacity" type="number" min="0" max="100" step="1"></label><label>Смешивание<select id="layerBlend"><option value="source-over">Обычное</option><option value="multiply">Умножение</option><option value="screen">Экран</option></select></label></div>
+        <details id="transformPanel"><summary>Трансформация слоя</summary><div class="detail-body">
+          <div class="two-col"><label>X центра, px<input id="layerX" type="number" step="1"></label><label>Y центра, px<input id="layerY" type="number" step="1"></label><label>Масштаб, %<input id="layerScale" type="number" min="0.0001" max="1000000" step="0.0001"></label><label>Поворот, °<input id="layerRotation" type="number" min="-36000" max="36000" step="1"></label></div>
+          <div class="button-row"><button id="flipX" aria-pressed="false">↔ Отразить</button><button id="flipY" aria-pressed="false">↕ Отразить</button><button id="centerLayer">В центр</button><button id="fitLayer">Вписать</button><button id="fitCanvasToPhoto" data-title="Полный растр слоя, включая прозрачные поля; масштаб 100%, без поворота и отражения" aria-describedby="photoCanvasHelp">Холст по фото</button><button id="trimPhotoCanvas" data-title="Размер по пикселям с alpha > 0; предварительный просмотр размеров и подтверждение" aria-describedby="photoCanvasHelp">Убрать прозрачные поля</button></div>
+          <p id="photoCanvasHelp" class="muted">«Холст по фото» — полный растр, включая прозрачные поля. «Убрать прозрачные поля» — обрезка по альфа-границам без масштабирования, после подтверждения. Для обрезки: масштаб 100%, поворот 0°, без отражения и резкость 0.</p>
+          <small id="rasterInfo"></small>
+        </div></details>
+        <details id="adjustPanel"><summary>Коррекция фотографии</summary><div class="detail-body"><div id="adjustControls"></div><div class="button-row"><button id="applyAdjust" class="primary">Применить настройки</button><button id="resetAdjust">Сброс</button></div><small>Изменения считаются из исходного растра. Экспорт выполняется в полном разрешении.</small></div></details>
+        <details id="maskPanel"><summary>Маска ретуши <span id="maskState">нет</span></summary><div class="detail-body">
+          <div class="button-row"><button id="maskFromSelection">Из выделения</button><button id="invertMask">Инверсия</button><button id="clearMask">Очистить</button></div>
+          <div class="two-col"><label>Растушёвка внутрь, px<input id="feather" type="number" min="0" max="30" value="8"></label><label class="check-label"><input id="showMask" type="checkbox" checked>Показать маску</label></div><small>Красная область разрешает AI-правку. Защита пикселей применяется локально.</small>
+        </div></details>
+      </section>
+      </div>
+      <section id="aiPanel" class="ai-panel" aria-label="Chat01 AI" hidden></section>
+    </aside>
+  </main>
+  <button id="mobileToolsBackdrop" class="tools-backdrop" type="button" aria-label="Закрыть панель инструментов" hidden></button>
+  <nav class="mobile-nav" aria-label="Основные разделы"><button id="mobileCanvasTab" type="button" aria-controls="viewport" aria-pressed="true">Холст</button><button id="mobileLayersTab" type="button" aria-controls="layersPage" aria-pressed="false">Слои</button><button id="mobileAITab" type="button" aria-controls="aiPanel" aria-pressed="false">AI</button></nav>
+  <p id="canvasDescription" class="sr-only" aria-live="polite">Пустой документ 1920 на 1080 пикселей. Выбран инструмент «Кисть». Один пустой слой.</p>
+  <footer class="statusbar"><span id="status" role="status" aria-live="polite">Готово к работе</span><span id="saveState" aria-live="polite">Проект: нет несохранённых изменений</span><span id="downloadState" aria-live="polite">Скачивание проекта: не выполнялось</span><button id="projectSavedBtn" hidden>Подтвердить получение</button><span id="draftState">Локальный черновик: проверка…</span><button id="draftDecisionBtn" type="button" hidden>Решить вопрос черновика</button><button id="retryDraftBtn" type="button" hidden>Повторить автосохранение</button><details id="draftErrorDetails" hidden><summary>Причина</summary><span id="draftErrorText"></span></details><span id="memoryState">Растры: 0 МиБ</span><span id="footerSize">1920 × 1080 · 1 слой</span></footer>
+  <input id="imageFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+  <input id="projectFile" type="file" accept=".shtrih-lite,.shtrih" hidden>
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage"><form method="dialog"><h2 id="confirmTitle">Подтверждение</h2><p id="confirmMessage"></p><div class="dialog-actions"><button value="cancel">Отмена</button><button id="confirmYes" class="primary" value="ok">Продолжить</button></div></form></dialog>
+  <dialog id="canvasDialog" aria-labelledby="canvasDialogTitle"><form id="canvasForm"><h2 id="canvasDialogTitle">Новый холст</h2><p id="canvasDialogDescription">Прозрачный холст без изображения. Максимум 4096 px на сторону.</p><label>Пресет<select id="canvasPreset"><option value="custom">Произвольный</option><option>1024 × 1024</option><option>1536 × 1024</option><option>1024 × 1536</option><option>1920 × 1080</option><option>2560 × 1440</option><option>2048 × 2048</option><option>3840 × 2160</option><option>2160 × 3840</option><option>4096 × 4096</option></select></label><div class="two-col"><label>Ширина<input id="canvasWidth" type="number" min="1" max="4096" required></label><label>Высота<input id="canvasHeight" type="number" min="1" max="4096" required></label></div><label id="canvasPlacementWrap">Размещение<select id="canvasPlacement"><option value="preserve">Сохранить геометрию, привязка к левому верхнему углу</option><option value="scale">Пропорционально масштабировать и центрировать</option></select></label><div class="dialog-actions"><button id="canvasFromPhoto" type="button" title="Полный растр выбранного фото, включая прозрачные поля">По активному фото</button><button id="canvasFromVisiblePhoto" type="button" title="Холст по видимой области активного растра, после подтверждения">Убрать прозрачные поля</button><button type="button" data-close="canvasDialog">Отмена</button><button id="canvasSubmit" class="primary" type="submit">Создать</button></div></form></dialog>
+  <dialog id="exportDialog" aria-labelledby="exportDialogTitle" aria-describedby="exportDescription"><form id="exportForm"><h2 id="exportDialogTitle">Экспортировать изображение</h2><p id="exportDescription"></p><label>Формат<select id="exportFormat"><option value="image/png">PNG · без потерь, с прозрачностью</option><option value="image/jpeg">JPEG · качество 100%, белый фон</option><option value="image/webp">WebP · только при точном совпадении пикселей</option></select></label><label>Имя файла<input id="exportName" maxlength="100"></label><p class="muted">Сохраняются только видимые слои. Маска, выделение и шахматный фон не входят в файл.</p><div class="dialog-actions"><button type="button" data-close="exportDialog">Отмена</button><button type="submit" class="primary">Экспортировать изображение</button></div></form></dialog>
+  <dialog id="draftDialog" aria-labelledby="draftDialogTitle" aria-describedby="draftDescription"><h2 id="draftDialogTitle">Найден сохранённый черновик</h2><p id="draftDescription"></p><p>Выберите действие. До вашего решения предыдущий черновик не будет перезаписан.</p><div class="dialog-actions"><button id="draftLater">Оставить без изменений</button><button id="draftOverwrite">Разрешить новый черновик</button><button id="draftRestore" class="primary">Восстановить</button></div></dialog>
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpDialogTitle"><h2 id="helpDialogTitle">ШТРИХ Studio Lite HD 1.4.1</h2><p>Локальный редактор с восемью растровыми слоями. Для рисования, проектов и экспорта интернет не нужен.</p><h3>Установка</h3><p>Распакуйте ZIP в постоянную папку. Откройте brave://extensions, chrome://extensions или edge://extensions. Включите режим разработчика, нажмите «Загрузить распакованное расширение» и выберите папку с manifest.json. Откройте редактор значком расширения.</p><h3>Работа с изображением</h3><p>Импортируйте PNG, JPEG или статический WebP, перетащите файл на холст либо вставьте изображение Ctrl/Cmd+V. Колесо меняет масштаб вокруг указателя; пробел временно включает руку. Рисование учитывает положение, масштаб, поворот и отражение слоя. Для рисования за границами импортированного растра создайте пустой слой.</p><p>Глазик скрывает только вклад слоя в композицию. Замок защищает пиксели, параметры и порядок. Кнопка AI отдельно разрешает отправку слоя. Скрытый слой не отправляется.</p><h3>Выделение и вырезание</h3><p>Прямоугольник и лассо работают в координатах холста. Восемь маркеров позволяют менять стороны и углы; перетаскивание внутри перемещает контур, Shift начинает новое выделение. Для лассо изменяется рамка, а весь контур масштабируется вместе с ней. Кадрировать — уменьшить холст до прямоугольных границ, не удаляя исходные растры. Вырезать по контуру — создать новый слой из видимой композиции, скрыть исходные слои и уменьшить холст; снаружи выделения прозрачность. PNG выделения — скачать тот же вырезанный участок без изменения проекта, даже если заняты все восемь слоёв. Ctrl/Cmd+Z возвращает состояние до вырезания в пределах бюджета истории. Очистить внутри удаляет пиксели выбранного слоя внутри контура.</p><h3>Горячие клавиши</h3><p>Сочетания ниже соответствуют активной платформе. В полях ввода текстовые Undo/Redo остаются нативными. Файловые команды доступны из полей после проверки текущего значения.</p><p id="shortcutHelp" class="shortcut-help" aria-label="Назначенные сочетания клавиш"></p><h3>Chat01 и сохранность</h3><p>Ключ находится только в памяти вкладки. «Подготовить запрос» не обращается к API. В предпросмотре проверьте входы и отдельно подтвердите платную отправку. Автоматического повтора генерации нет. Остановка ожидания не гарантирует остановку генерации или возврат оплаты. Готовый файл можно скачать повторно без новой генерации.</p><p>Маска ограничивает результат локально. Растушёвка идёт внутрь выделенной области. Защита относится к пикселям зафиксированного изолированного кадра. Полупрозрачные пиксели могут округляться при преобразовании Canvas и PNG; абсолютная сохранность скрытого RGB при нулевой альфе не обещается.</p><h3>Размер холста</h3><p>Первое одиночное фото при прямом первом импорте задаёт размер холста по исходному растру. Если пользователь уже создал холст, импорт сохраняет его размеры. Для текущей фотографии откройте «Холст» → «По активному фото». Команда возвращает выбранному фото масштаб 100% и центрирует его; изменения можно отменить.</p><h3>Сохранение и обновление</h3><p>«Скачать проект» (Ctrl/Cmd+S) создаёт редактируемый .shtrih-lite со слоями и параметрами. «Экспортировать изображение» (Ctrl/Cmd+E) создаёт готовую картинку композиции; это не файл проекта. Черновик IndexedDB — отдельная локальная копия и не заменяет скачивание. Начало скачивания не подтверждает запись файла. После проверки загрузки нажмите «Подтвердить получение»; только эта ревизия считается сохранённой. Редактируемый проект сохраняет скрытые слои и может включать исходные метаданные. Для передачи готовой картинки используйте экспорт композиции. Тяжёлый проект автоматически получает формат v2: он открывается в 1.4.1 и новее. Обычный проект сохраняется в совместимом v1. AI-оригиналы скачиваются и подтверждаются отдельно; аварийного восстановления AI-результатов нет.</p><p>Маска хранится в координатах холста. Операции, которые обрежут её покрытие или пересэмплируют его, заблокированы. Сохраните исходный проект; в рабочей копии очистите маску, измените геометрию и нарисуйте маску заново. Целочисленный перенос без обрезки и отражение сохраняют байты.</p><p>«Скачать проект» скачивает самодостаточный .shtrih-lite. Черновик в браузере дополняет ручное сохранение. Для обновления сохраните проект и AI-оригиналы, закройте вкладку, сделайте копию папки расширения, замените файлы в прежней папке и перезагрузите расширение. Не удаляйте расширение без резервной копии.</p><p>История: до 80 операций и 96 МиБ. Холст: до 4096 × 4096. RGBA Canvas 2D, 8 бит; масштабирование не является AI-upscale. Полные лимиты и проверки — в README_RU.txt и TEST_REPORT_RU.txt.</p><div class="dialog-actions"><button data-close="helpDialog" class="primary">Понятно</button></div></dialog>
+</body>
+</html>
