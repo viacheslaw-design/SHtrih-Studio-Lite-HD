@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a12">
+  <meta name="description" content="ШТРИХ Studio Lite HD — локальный растровый редактор для браузера: слои, кисти, маски, ретушь, проекты и экспериментальная интеграция Chat01.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ШТРИХ Studio Lite HD — творчество без лишнего">
+  <meta property="og:description" content="Локальный растровый редактор в браузере. До 8 слоёв, точная ретушь, инструменты рисования и AI-сценарии Chat01.">
+  <meta property="og:locale" content="ru_RU">
+  <title>ШТРИХ Studio Lite HD — растровый редактор для браузера</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237c5cff'/%3E%3Cpath d='M17 17h8v30h-8zm11 0h8v30h-8zm11 0h8v30h-8z' fill='white'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a12;
+      --bg-soft: #0e101b;
+      --panel: rgba(20, 22, 36, .78);
+      --panel-solid: #141625;
+      --line: rgba(255,255,255,.09);
+      --line-strong: rgba(255,255,255,.15);
+      --text: #f5f3ff;
+      --muted: #a5a4ba;
+      --subtle: #77788f;
+      --purple: #9a7cff;
+      --purple-bright: #b6a1ff;
+      --cyan: #78dce8;
+      --green: #83e3bb;
+      --radius: 24px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 6%, rgba(112, 79, 220, .19), transparent 31rem),
+        radial-gradient(ellipse at 5% 38%, rgba(43, 121, 151, .10), transparent 28rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .16;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(9,10,18,.76);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 230px; }
+    .brand-mark {
+      display: grid; grid-template-columns: repeat(3, 5px); gap: 4px; align-items: center;
+      height: 40px; padding: 0 11px; border: 1px solid rgba(182,161,255,.34); border-radius: 13px;
+      background: linear-gradient(145deg, rgba(154,124,255,.24), rgba(154,124,255,.07));
+      box-shadow: 0 8px 26px rgba(112,79,220,.17), inset 0 1px rgba(255,255,255,.12);
+    }
+    .brand-mark i { display: block; width: 5px; border-radius: 5px; background: linear-gradient(180deg, #d6caff, #8b6bff); }
+    .brand-mark i:nth-child(1) { height: 15px; }
+    .brand-mark i:nth-child(2) { height: 24px; }
+    .brand-mark i:nth-child(3) { height: 19px; }
+    .brand-copy { display: grid; gap: 1px; }
+    .brand-copy strong { font-size: 14px; letter-spacing: .13em; line-height: 1.1; }
+    .brand-copy span { color: var(--subtle); font-size: 10px; letter-spacing: .19em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 13px; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border: 1px solid rgba(182,161,255,.28); border-radius: 999px; background: rgba(154,124,255,.13); color: #e5dcff; font-size: 12px; font-weight: 700; transition: transform .2s, background .2s; }
+    .nav-cta:hover { transform: translateY(-2px); background: rgba(154,124,255,.22); }
+    .nav-cta svg, .button svg { width: 16px; height: 16px; }
+    .hero { position: relative; padding: 88px 0 84px; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; width: 540px; height: 540px; right: -210px; top: 35px; border-radius: 50%; background: rgba(124,92,255,.12); filter: blur(100px); pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.03fr; align-items: center; gap: 64px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; width: fit-content; padding: 7px 11px; border: 1px solid rgba(182,161,255,.23); border-radius: 999px; background: rgba(154,124,255,.08); color: #d6caff; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(131,227,187,.7); }
+    h1 { max-width: 650px; margin: 24px 0 20px; font-size: clamp(42px, 5.7vw, 72px); line-height: .99; letter-spacing: -.065em; font-weight: 760; }
+    .gradient-text { background: linear-gradient(105deg, #cfc1ff 5%, #9a7cff 52%, #73dbe4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-lead { max-width: 540px; margin: 0; color: #b6b5c9; font-size: clamp(16px, 1.55vw, 19px); line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 20px; border: 1px solid transparent; border-radius: 14px; font-size: 13px; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #0c0b16; background: linear-gradient(110deg, #c4b2ff, #9272ff 58%, #78dce8); box-shadow: 0 12px 34px rgba(130,98,255,.26); }
+    .button-primary:hover { box-shadow: 0 16px 40px rgba(130,98,255,.38); }
+    .button-secondary { border-color: var(--line-strong); background: rgba(255,255,255,.035); color: #e7e5f3; }
+    .button-secondary:hover { border-color: rgba(182,161,255,.45); background: rgba(255,255,255,.065); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 28px; color: var(--subtle); font-size: 11px; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-meta svg { width: 14px; height: 14px; color: #a996ff; }
+    .workspace-wrap { position: relative; min-width: 0; }
+    .workspace-glow { position: absolute; inset: 13% 7% 2%; background: linear-gradient(135deg, rgba(125,92,255,.32), rgba(84,203,217,.15)); filter: blur(58px); border-radius: 50%; }
+    .workspace {
+      position: relative; overflow: hidden; border: 1px solid rgba(208,199,255,.22); border-radius: 20px;
+      background: linear-gradient(150deg, rgba(30,31,49,.97), rgba(13,15,26,.98));
+      box-shadow: 0 32px 90px rgba(0,0,0,.48), 0 0 0 7px rgba(255,255,255,.018), inset 0 1px rgba(255,255,255,.12);
+      transform: perspective(1300px) rotateY(-5deg) rotateX(2deg);
+    }
+    .window-bar { height: 42px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.025); }
+    .window-dots { display: flex; gap: 6px; }
+    .window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #57596b; }
+    .window-dots i:first-child { background: #ff8b9b; }
+    .window-dots i:nth-child(2) { background: #f5c56b; }
+    .window-dots i:nth-child(3) { background: #7ed7b3; }
+    .window-title { color: #85869c; font-size: 9px; letter-spacing: .1em; }
+    .window-status { color: #a99aff; font-size: 9px; }
+    .editor-ui { display: grid; grid-template-columns: 42px 1fr 112px; min-height: 318px; }
+    .tool-rail { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 13px 0; border-right: 1px solid rgba(255,255,255,.06); background: rgba(255,255,255,.018); }
+    .tool { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 8px; color: #85879d; }
+    .tool svg { width: 14px; height: 14px; }
+    .tool.active { color: #d7ccff; background: rgba(154,124,255,.2); box-shadow: inset 0 0 0 1px rgba(182,161,255,.2); }
+    .canvas-stage { display: grid; place-items: center; padding: 22px 16px; min-width: 0; background: radial-gradient(ellipse at 50% 50%, rgba(112,102,161,.12), transparent 68%); }
+    .artboard { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1.26; overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 5px; background: #20243c; box-shadow: 0 15px 35px rgba(0,0,0,.36); }
+    .artboard svg { display: block; width: 100%; height: 100%; }
+    .canvas-caption { display: flex; justify-content: space-between; width: 100%; max-width: 340px; margin-top: 9px; color: #6f7189; font-size: 8px; letter-spacing: .08em; }
+    .layers-panel { padding: 14px 9px; border-left: 1px solid rgba(255,255,255,.06); background: rgba(255,255,255,.018); }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: #b9b8ca; font-size: 9px; font-weight: 700; }
+    .panel-heading span:last-child { color: #7f8095; }
+    .layer-row { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; padding: 5px 5px; border: 1px solid transparent; border-radius: 6px; background: rgba(255,255,255,.025); color: #8f90a5; font-size: 7px; }
+    .layer-row.selected { border-color: rgba(164,142,255,.27); background: rgba(154,124,255,.12); color: #d8d0f9; }
+    .layer-thumb { width: 17px; height: 17px; border-radius: 3px; background: linear-gradient(140deg, #d5b5f7, #687bd3 55%, #20304c); }
+    .layer-row:nth-child(3) .layer-thumb { background: linear-gradient(140deg, #f4c2a5, #c87d8c 50%, #48375d); }
+    .layer-row:nth-child(4) .layer-thumb { background: linear-gradient(140deg, #83d8d0, #426f88 55%, #25354d); }
+    .layer-row:nth-child(5) .layer-thumb { background: linear-gradient(140deg, #e8d69c, #a58b6e 50%, #3f3a4e); }
+    .layer-foot { height: 1px; margin: 12px 0; background: rgba(255,255,255,.07); }
+    .layer-control { height: 5px; margin: 8px 2px; border-radius: 10px; background: rgba(255,255,255,.09); }
+    .layer-control i { display: block; height: 100%; width: 73%; border-radius: inherit; background: linear-gradient(90deg, #9272ff, #78dce8); }
+    .workspace-note { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid rgba(255,255,255,.07); color: #73758a; font-size: 8px; }
+    .workspace-note strong { color: #9d91d9; font-weight: 600; }
+    .float-chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.13); border-radius: 13px; background: rgba(21,22,37,.91); box-shadow: 0 16px 38px rgba(0,0,0,.32); backdrop-filter: blur(14px); color: #d9d6e8; font-size: 10px; }
+    .float-chip svg { width: 17px; height: 17px; color: #b6a1ff; }
+    .float-chip.one { left: -27px; bottom: 54px; }
+    .float-chip.two { right: -19px; top: 49px; }
+    .section { padding: 82px 0; }
+    .section-kicker { margin-bottom: 12px; color: #a997ff; font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .section-title { max-width: 700px; margin: 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -.045em; }
+    .section-lead { max-width: 650px; margin: 17px 0 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 38px; }
+    .feature-card { position: relative; min-height: 218px; padding: 24px; overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg, rgba(24,26,42,.86), rgba(14,16,27,.88)); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .feature-card:hover { transform: translateY(-4px); border-color: rgba(182,161,255,.28); background: linear-gradient(145deg, rgba(31,30,54,.92), rgba(14,16,27,.94)); }
+    .feature-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 19px; border: 1px solid rgba(182,161,255,.19); border-radius: 13px; background: rgba(154,124,255,.11); color: #c9bcff; }
+    .feature-icon svg { width: 20px; height: 20px; }
+    .feature-card h3 { margin: 0 0 8px; font-size: 16px; letter-spacing: -.02em; }
+    .feature-card p { max-width: 320px; margin: 0; color: #9999af; font-size: 12px; line-height: 1.75; }
+    .feature-tag { display: inline-flex; margin-top: 14px; color: #b6a1ff; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .split-section { padding: 24px 0 86px; }
+    .split-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; padding: clamp(26px, 5vw, 54px); border: 1px solid rgba(182,161,255,.18); border-radius: 26px; background: radial-gradient(ellipse at 90% 20%, rgba(112,79,220,.19), transparent 50%), linear-gradient(140deg, rgba(25,26,44,.94), rgba(13,15,25,.96)); box-shadow: inset 0 1px rgba(255,255,255,.06); }
+    .ai-visual { position: relative; min-height: 280px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.09); border-radius: 19px; background: radial-gradient(circle at 50% 42%, rgba(140,112,255,.22), transparent 55%), rgba(4,6,14,.42); }
+    .ai-orbit { position: absolute; width: 225px; height: 225px; border: 1px solid rgba(190,174,255,.19); border-radius: 50%; box-shadow: 0 0 70px rgba(142,112,255,.14), inset 0 0 60px rgba(142,112,255,.06); }
+    .ai-orbit::before, .ai-orbit::after { content: ""; position: absolute; inset: 24px; border: 1px dashed rgba(190,174,255,.22); border-radius: 50%; transform: rotateX(68deg) rotateZ(24deg); }
+    .ai-orbit::after { inset: 43px; transform: rotateX(68deg) rotateZ(-32deg); }
+    .ai-core { position: relative; display: grid; place-items: center; width: 104px; height: 104px; border: 1px solid rgba(218,208,255,.42); border-radius: 29px; background: linear-gradient(145deg, rgba(186,166,255,.27), rgba(91,71,173,.2)); box-shadow: 0 0 45px rgba(142,112,255,.28), inset 0 1px rgba(255,255,255,.3); transform: rotate(-8deg); }
+    .ai-core svg { width: 45px; height: 45px; color: #e4dcff; transform: rotate(8deg); }
+    .ai-pill { position: absolute; padding: 8px 11px; border: 1px solid rgba(255,255,255,.11); border-radius: 10px; background: rgba(19,20,34,.86); color: #c4c1d6; font-size: 9px; box-shadow: 0 8px 22px rgba(0,0,0,.22); }
+    .ai-pill.p1 { top: 18%; left: 10%; }
+    .ai-pill.p2 { right: 9%; top: 27%; }
+    .ai-pill.p3 { bottom: 17%; left: 16%; }
+    .ai-pill.p4 { bottom: 13%; right: 12%; }
+    .split-copy h2 { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -.045em; }
+    .split-copy > p { margin: 16px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .check-list { display: grid; gap: 12px; margin: 23px 0 0; padding: 0; list-style: none; }
+    .check-list li { display: flex; align-items: flex-start; gap: 10px; color: #c8c6d7; font-size: 12px; line-height: 1.6; }
+    .check-list svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 1px; color: var(--green); }
+    .privacy-band { display: grid; grid-template-columns: auto 1fr; gap: 19px; align-items: start; margin-top: 18px; padding: 20px 22px; border: 1px solid rgba(120,220,232,.16); border-radius: 17px; background: rgba(77,167,177,.055); }
+    .privacy-icon { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; background: rgba(120,220,232,.11); color: var(--cyan); }
+    .privacy-icon svg { width: 20px; height: 20px; }
+    .privacy-band strong { display: block; margin-bottom: 4px; font-size: 12px; }
+    .privacy-band p { margin: 0; color: #9eaeb5; font-size: 11px; line-height: 1.7; }
+    .install-section { padding: 16px 0 88px; }
+    .install-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+    .install-head .section-lead { max-width: 420px; margin-bottom: 3px; }
+    .install-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 34px; counter-reset: install; }
+    .install-step { position: relative; min-height: 190px; padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: rgba(18,20,33,.75); counter-increment: install; }
+    .install-step::before { content: "0" counter(install); display: block; margin-bottom: 23px; color: #a997ff; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+    .install-step h3 { margin: 0 0 8px; font-size: 14px; }
+    .install-step p { margin: 0; color: #9999af; font-size: 11px; line-height: 1.75; }
+    .browser-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .browser-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; color: #b8b7c9; font-size: 10px; }
+    .browser-chip b { color: #e7e3f7; font-weight: 700; }
+    .notice { display: grid; grid-template-columns: 20px 1fr; gap: 12px; margin-top: 20px; padding: 17px 19px; border: 1px solid rgba(245,197,107,.18); border-radius: 15px; background: rgba(245,197,107,.055); }
+    .notice svg { width: 18px; height: 18px; color: #e9c17a; }
+    .notice p { margin: 0; color: #bdb3a0; font-size: 11px; line-height: 1.7; }
+    .release-section { padding: 0 0 88px; }
+    .release-card { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: clamp(28px, 5vw, 48px); overflow: hidden; border: 1px solid rgba(182,161,255,.25); border-radius: 25px; background: linear-gradient(110deg, rgba(72,53,135,.45), rgba(29,32,55,.8) 52%, rgba(23,47,58,.64)); }
+    .release-card::after { content: ""; position: absolute; width: 300px; height: 300px; right: 10%; top: -190px; border-radius: 50%; background: rgba(165,141,255,.26); filter: blur(55px); }
+    .release-copy, .release-actions { position: relative; z-index: 1; }
+    .release-copy h2 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.045em; }
+    .release-copy p { max-width: 560px; margin: 11px 0 0; color: #b9b7ca; font-size: 12px; line-height: 1.7; }
+    .release-label { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 14px; color: #d4caff; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .release-label span { padding: 4px 7px; border: 1px solid rgba(182,161,255,.3); border-radius: 6px; background: rgba(154,124,255,.13); }
+    .release-actions { display: flex; flex-direction: column; gap: 10px; min-width: 205px; }
+    .release-actions .button { width: 100%; }
+    .release-actions small { color: #9e9cb1; text-align: center; font-size: 9px; }
+    .footer { border-top: 1px solid rgba(255,255,255,.07); padding: 27px 0 34px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; color: #d8d5e6; font-size: 11px; font-weight: 700; }
+    .footer-brand .brand-mark { transform: scale(.75); transform-origin: left center; margin-right: -5px; }
+    .footer-note { color: #73758a; font-size: 10px; }
+    .footer-links { display: flex; gap: 18px; color: #9292a8; font-size: 10px; }
+    .footer-links a:hover { color: #e8e4f6; }
+    @media (max-width: 980px) {
+      .hero-grid { gap: 35px; }
+      .workspace { transform: none; }
+      .float-chip.one { left: -12px; }
+      .float-chip.two { right: -8px; }
+      .install-grid { grid-template-columns: repeat(2, 1fr); }
+      .split-panel { gap: 26px; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .nav { min-height: 66px; }
+      .brand { min-width: 0; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 10px 12px; font-size: 11px; }
+      .hero { padding: 62px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-copy { max-width: 620px; }
+      h1 { max-width: 590px; font-size: clamp(44px, 12vw, 66px); }
+      .workspace-wrap { width: min(100%, 570px); margin: 0 auto; }
+      .float-chip.one { bottom: 25px; }
+      .section { padding: 66px 0; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .split-panel { grid-template-columns: 1fr; }
+      .ai-visual { min-height: 250px; }
+      .install-head { display: block; }
+      .install-head .section-lead { margin-top: 14px; }
+      .release-card { align-items: flex-start; flex-direction: column; }
+      .release-actions { width: 100%; max-width: 300px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      .brand-copy strong { font-size: 12px; }
+      .brand-copy span { font-size: 8px; }
+      .brand-mark { height: 36px; padding: 0 9px; }
+      .nav-cta { gap: 6px; padding: 9px 10px; }
+      .nav-cta svg { width: 14px; height: 14px; }
+      .hero { padding-top: 49px; }
+      .eyebrow { font-size: 8px; letter-spacing: .1em; }
+      h1 { font-size: clamp(41px, 13vw, 57px); }
+      .hero-lead { font-size: 15px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .button { width: 100%; }
+      .hero-meta { gap: 11px 15px; }
+      .editor-ui { grid-template-columns: 34px 1fr 83px; min-height: 255px; }
+      .tool-rail { gap: 6px; padding: 10px 0; }
+      .tool { width: 24px; height: 24px; }
+      .layers-panel { padding: 10px 6px; }
+      .layer-row { gap: 4px; padding: 4px 3px; font-size: 6px; }
+      .layer-thumb { width: 13px; height: 13px; }
+      .canvas-stage { padding: 13px 8px; }
+      .window-title { font-size: 7px; }
+      .float-chip { padding: 8px 9px; font-size: 8px; }
+      .float-chip.one { left: -5px; bottom: 15px; }
+      .float-chip.two { right: -4px; top: 33px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: auto; }
+      .install-grid { grid-template-columns: 1fr; }
+      .install-step { min-height: 145px; }
+      .install-step::before { margin-bottom: 14px; }
+      .privacy-band { grid-template-columns: 1fr; }
+      .footer-links { flex-wrap: wrap; gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="ШТРИХ Studio Lite HD — на главную">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy"><strong>ШТРИХ STUDIO</strong><span>Lite HD · Browser</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Главная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#workflow">AI-инструменты</a>
+        <a href="#install">Установка</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD/releases/tag/v1.4.1" target="_blank" rel="noopener">
+        Релиз v1.4.1
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Публичная тестовая сборка · 1.4.1</div>
+          <h1>Твоя идея.<br><span class="gradient-text">Твой штрих.</span><br>Твой холст.</h1>
+          <p class="hero-lead">Локальный растровый редактор для браузера. Рисуйте, собирайте композиции из слоёв, работайте с масками и фотографиями — без отдельной программы и обязательного сервера.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD/releases/download/v1.4.1/SHtrih-Studio-Lite-HD-v1.4.1-GitHub.zip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+              Скачать v1.4.1
+            </a>
+            <a class="button button-secondary" href="#features">Изучить возможности</a>
+          </div>
+          <div class="hero-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></svg> Расширение Chromium · MV3</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg> Локальная работа</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg> До 8 слоёв</span>
+          </div>
+        </div>
+
+        <div class="workspace-wrap" aria-label="Иллюстрация рабочего пространства редактора">
+          <div class="workspace-glow"></div>
+          <div class="float-chip two"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg> Точная работа с деталями</div>
+          <div class="workspace">
+            <div class="window-bar">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <div class="window-title">SHtrih Studio · Рабочее пространство</div>
+              <div class="window-status">● Локально</div>
+            </div>
+            <div class="editor-ui">
+              <div class="tool-rail" aria-hidden="true">
+                <span class="tool active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 16 10-10 4 4L8 20H4v-4Z"/><path d="m12 8 4 4"/></svg></span>
+                <span class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15c3-8 5-8 8 0s5 8 8 0"/></svg></span>
+                <span class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 10h16"/></svg></span>
+                <span class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 19 14-14M7 5h12v12"/></svg></span>
+                <span class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></svg></span>
+                <span class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 8h8v8H8z"/></svg></span>
+              </div>
+              <div class="canvas-stage">
+                <div class="artboard">
+                  <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Абстрактная иллюстрация на холсте">
+                    <defs>
+                      <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25284b"/><stop offset=".55" stop-color="#66559a"/><stop offset="1" stop-color="#e39b9b"/></linearGradient>
+                      <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c5"/><stop offset="1" stop-color="#ffb99b"/></linearGradient>
+                      <linearGradient id="mount" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#92b6c7"/><stop offset="1" stop-color="#39456d"/></linearGradient>
+                      <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7d7cb"/><stop offset="1" stop-color="#557d8e"/></linearGradient>
+                      <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+                    </defs>
+                    <rect width="420" height="330" fill="url(#sky)"/>
+                    <circle cx="302" cy="91" r="63" fill="#ffcba8" opacity=".3" filter="url(#blur)"/>
+                    <circle cx="302" cy="91" r="39" fill="url(#sun)"/>
+                    <path d="M0 204 68 132l48 48 63-89 78 100 55-54 108 94v99H0Z" fill="url(#mount)" opacity=".9"/>
+                    <path d="m179 91 29 40 28 60-55-36-26 20 26-84-2 0Z" fill="#e8d8dd" opacity=".78"/>
+                    <path d="m0 234 83-69 70 63 73-47 76 62 63-41 55 35v93H0Z" fill="#4e5b7c"/>
+                    <path d="M0 263c71-36 107-21 155-1 58 24 102-1 151-22 49-21 77-16 114 3v87H0Z" fill="url(#front)"/>
+                    <path d="M0 289c69-19 116-7 169 8 62 18 117-13 167-22 36-7 61-3 84 8v47H0Z" fill="#263d59" opacity=".76"/>
+                    <path d="M26 242c42-20 66-19 98-7m119-16c31-17 58-19 90-8" fill="none" stroke="#c8dedb" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+                    <path d="M52 35c29 12 49 10 74-2m-44 21c19 8 35 7 50-1" fill="none" stroke="#e5c5e6" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+                    <circle cx="80" cy="105" r="3" fill="#f7d8c8"/><circle cx="101" cy="91" r="2" fill="#f7d8c8"/><circle cx="123" cy="110" r="2.5" fill="#f7d8c8"/>
+                    <rect x="13" y="13" width="394" height="304" rx="3" fill="none" stroke="rgba(255,255,255,.17)"/>
+                  </svg>
+                </div>
+                <div class="canvas-caption"><span>ХОЛСТ · 1920 × 1080</span><span>МАСШТАБ 100%</span></div>
+              </div>
+              <div class="layers-panel" aria-hidden="true">
+                <div class="panel-heading"><span>СЛОИ</span><span>＋</span></div>
+                <div class="layer-row selected"><i class="layer-thumb"></i><span>Рисунок 04</span></div>
+                <div class="layer-row"><i class="layer-thumb"></i><span>Свет</span></div>
+                <div class="layer-row"><i class="layer-thumb"></i><span>Форма 02</span></div>
+                <div class="layer-row"><i class="layer-thumb"></i><span>Фон</span></div>
+                <div class="layer-foot"></div>
+                <div class="panel-heading"><span>НЕПРОЗР.</span><span>100%</span></div>
+                <div class="layer-control"><i></i></div>
+                <div class="panel-heading"><span>РЕЖИМ</span><span>Normal</span></div>
+              </div>
+            </div>
+            <div class="workspace-note"><span>Схематичная иллюстрация интерфейса</span><strong>ШТРИХ STUDIO LITE HD</strong></div>
+          </div>
+          <div class="float-chip one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 18V6m0 12h16M8 14l3-4 3 3 5-7"/></svg> До 8 независимых слоёв</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-kicker">Инструменты для идеи</div>
+        <h2 class="section-title">Всё важное — <span class="gradient-text">под рукой.</span></h2>
+        <p class="section-lead">Компактное рабочее пространство для растровых задач: от быстрых правок фотографии до многослойной композиции и подготовки изображения к AI-обработке.</p>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg></div>
+            <h3>Многослойная композиция</h3>
+            <p>До 8 слоёв с независимой видимостью, блокировкой, порядком, прозрачностью и режимом наложения.</p>
+            <span class="feature-tag">Слои · до 8</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 10-10 5 5L9 21H4z"/><path d="m12 8 5 5"/><path d="M4 21h16"/></svg></div>
+            <h3>Рисование и маски</h3>
+            <p>Кисть, мягкая кисть, ластик, маска и ластик маски. Размер кисти — от 1 до 512 пикселей.</p>
+            <span class="feature-tag">Кисть · маска · давление</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 10h16M9 5v14"/></svg></div>
+            <h3>Выделение и кадрирование</h3>
+            <p>Прямоугольное выделение и лассо, перенос границ, кадрирование, вырезание и экспорт PNG-фрагмента.</p>
+            <span class="feature-tag">Контроль области</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M7 7l10 10M17 7 7 17"/></svg></div>
+            <h3>Тон и геометрия</h3>
+            <p>Яркость, контраст, насыщенность, температура, гамма и резкость. Перемещение, масштаб, поворот и отражение.</p>
+            <span class="feature-tag">Коррекция · трансформация</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 14 9l6 2-6 2-2 6-2-6-6-2 6-2 2-6Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></div>
+            <h3>AI-сценарии Chat01</h3>
+            <p>Клиентские сценарии создания, работы с фото, эскизом, ретушью и объединением нескольких изображений.</p>
+            <span class="feature-tag">Опциональная интеграция</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="m15 16 2 2 4-5"/></svg></div>
+            <h3>Проекты и экспорт</h3>
+            <p>Импорт и экспорт PNG, JPEG и статического WebP. Сохранение редактируемых проектов и локальный черновик.</p>
+            <span class="feature-tag">Файлы · проекты · черновик</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-section" id="workflow">
+      <div class="container">
+        <div class="split-panel">
+          <div class="ai-visual" aria-label="Декоративная иллюстрация AI-инструментов">
+            <div class="ai-orbit"></div>
+            <div class="ai-core"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 5 4.6 13.4L42 23l-13.4 4.6L24 41l-4.6-13.4L6 23l13.4-4.6L24 5Z"/><path d="m38 4 1.5 4.5L44 10l-4.5 1.5L38 16l-1.5-4.5L32 10l4.5-1.5L38 4Z"/></svg></div>
+            <span class="ai-pill p1">Создать с нуля</span>
+            <span class="ai-pill p2">Работа с фото</span>
+            <span class="ai-pill p3">Точная ретушь</span>
+            <span class="ai-pill p4">Объединение 2–8</span>
+          </div>
+          <div class="split-copy">
+            <div class="section-kicker">Дополнительный рабочий сценарий</div>
+            <h2>AI — когда он нужен. <span class="gradient-text">Контроль — всегда у тебя.</span></h2>
+            <p>Интеграция Chat01 предусмотрена как отдельный, запускаемый пользователем сценарий. Подготовка входов происходит локально, а результат можно просмотреть и вручную применить в проекте.</p>
+            <ul class="check-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>Пять сценариев: создание, эскиз, редактирование фото, точная ретушь и объединение изображений.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>Режим «Авто» для пропорций учитывает тип задачи и не растягивает исходное изображение локально.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>AI-оригиналы и применение результата отделены от обычного сохранения проекта.</span></li>
+            </ul>
+            <div class="privacy-band">
+              <div class="privacy-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="M9 12h6"/></svg></div>
+              <div><strong>Локальная работа по умолчанию</strong><p>Обычное редактирование, проекты и экспорт работают локально. При запуске AI выбранные данные задачи могут передаваться Chat01. Live-совместимость сервиса пока не подтверждена.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="install-section" id="install">
+      <div class="container">
+        <div class="install-head">
+          <div>
+            <div class="section-kicker">Первый запуск</div>
+            <h2 class="section-title">Установка — <span class="gradient-text">за пару минут.</span></h2>
+          </div>
+          <p class="section-lead">ШТРИХ Studio Lite HD распространяется как распаковываемое браузерное расширение. Один раз добавьте папку в браузер — и открывайте редактор с панели расширений.</p>
+        </div>
+        <div class="install-grid">
+          <article class="install-step"><h3>Скачайте архив</h3><p>Загрузите ZIP версии 1.4.1 по кнопке ниже и распакуйте его в постоянную папку на компьютере.</p></article>
+          <article class="install-step"><h3>Откройте расширения</h3><p>Перейдите на страницу расширений вашего браузера: Chrome, Brave или Microsoft Edge.</p></article>
+          <article class="install-step"><h3>Включите режим разработчика</h3><p>Активируйте Developer mode и нажмите «Загрузить распакованное» / Load unpacked.</p></article>
+          <article class="install-step"><h3>Выберите папку</h3><p>Укажите распакованную папку, внутри которой находится файл <code>manifest.json</code>. Нажмите значок ШТРИХ.</p></article>
+        </div>
+        <div class="browser-chips" aria-label="Целевые браузеры">
+          <span class="browser-chip"><b>Chrome</b> <span>chrome://extensions</span></span>
+          <span class="browser-chip"><b>Brave</b> <span>brave://extensions</span></span>
+          <span class="browser-chip"><b>Edge</b> <span>edge://extensions</span></span>
+        </div>
+        <div class="notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
+          <p><strong>Важно о версии 1.4.1.</strong> Это предварительная сборка для публичного тестирования. Полная приёмка расширения в настоящем Chromium/MV3 и проверка live-интеграции Chat01 не завершены; совместимость с конкретными версиями браузеров не сертифицирована. Сохраняйте резервные копии важных проектов.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="release-section">
+      <div class="container">
+        <div class="release-card">
+          <div class="release-copy">
+            <div class="release-label">Текущая версия <span>v1.4.1</span></div>
+            <h2>Попробуй ШТРИХ Studio.</h2>
+            <p>Скачайте тестовую сборку, изучите исходный код или посмотрите описание релиза. Обновления и история версий публикуются в GitHub.</p>
+          </div>
+          <div class="release-actions">
+            <a class="button button-primary" href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD/releases/download/v1.4.1/SHtrih-Studio-Lite-HD-v1.4.1-GitHub.zip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+              Скачать приложение
+            </a>
+            <a class="button button-secondary" href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD" target="_blank" rel="noopener">Открыть GitHub</a>
+            <small>ZIP · 144 КБ · версия 1.4.1</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>ШТРИХ STUDIO LITE HD</span></div>
+      <div class="footer-note">Предварительная сборка · 2026 · Без встроенной аналитики</div>
+      <div class="footer-links">
+        <a href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD/releases" target="_blank" rel="noopener">Релизы</a>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
