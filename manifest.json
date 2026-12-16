@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SHtrih Studio Lite HD Browser",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Локальный растровый редактор: 8 слоёв, точная ретушь и Chat01.",
       "icons": {
         "16": "icons/icon-16.png",
