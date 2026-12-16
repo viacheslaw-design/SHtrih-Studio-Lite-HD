@@ -3,8 +3,18 @@
   "name": "SHtrih Studio Lite HD Browser",
   "version": "1.4.1",
   "description": "Локальный растровый редактор: 8 слоёв, точная ретушь и Chat01.",
+      "icons": {
+        "16": "icons/icon-16.png",
+        "32": "icons/icon-32.png",
+        "48": "icons/icon-48.png",
+        "128": "icons/icon-128.png"
+    },
   "action": {
-    "default_title": "Открыть ШТРИХ Studio"
+    "default_title": "Открыть ШТРИХ Studio",
+	"default_icon": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png"
+}
   },
   "background": {
     "service_worker": "open.js"
