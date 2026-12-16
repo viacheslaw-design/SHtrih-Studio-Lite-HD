@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="ШТРИХ Studio Lite HD GitHub social preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090a12"/><stop offset=".58" stop-color="#14102a"/><stop offset="1" stop-color="#071a27"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c084fc"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <radialGradient id="orb"><stop stop-color="#8b5cf6" stop-opacity=".34"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <ellipse cx="1040" cy="150" rx="450" ry="340" fill="url(#orb)"/>
+  <path d="M800 0 C990 110 1060 250 1280 300 L1280 430 C1030 350 930 190 730 80Z" fill="url(#accent)" opacity=".12"/>
+  <g transform="translate(82 108) scale(.76)">
+    <rect x="24" y="24" width="464" height="464" rx="112" fill="#101326" stroke="url(#accent)" stroke-width="7"/>
+    <path d="M145 359 C132 368 112 354 117 333 L162 151 C168 127 188 117 205 127 C220 136 219 151 214 170 L171 337 C166 356 156 365 145 359Z" fill="#b66df7"/>
+    <path d="M252 379 C236 388 216 374 222 350 L270 132 C275 109 297 101 314 111 C329 120 329 136 324 155 L278 354 C274 373 264 383 252 379Z" fill="#9c72f5"/>
+    <path d="M355 359 C338 368 319 354 325 331 L371 155 C377 132 397 122 414 132 C430 141 429 157 424 176 L381 338 C376 357 366 365 355 359Z" fill="#22c8e7"/>
+  </g>
+  <text x="520" y="230" fill="#f7f4ff" font-family="Inter,Arial,sans-serif" font-size="70" font-weight="800" letter-spacing="4">ШТРИХ STUDIO</text>
+  <text x="520" y="330" fill="url(#accent)" font-family="Inter,Arial,sans-serif" font-size="86" font-weight="800">Lite HD</text>
+  <text x="526" y="395" fill="#c1bfd2" font-family="Inter,Arial,sans-serif" font-size="28">Растровый редактор для браузера</text>
+  <rect x="525" y="442" width="190" height="54" rx="27" fill="#21183b" stroke="#9b78ff" stroke-opacity=".6"/>
+  <text x="620" y="477" text-anchor="middle" fill="#e8dcff" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">v1.4.1</text>
+  <text x="750" y="477" fill="#9a98af" font-family="Inter,Arial,sans-serif" font-size="19">Слои · Рисование · Ретушь · AI-инструменты</text>
+  <text x="84" y="590" fill="#77758e" font-family="Inter,Arial,sans-serif" font-size="17" letter-spacing="3">SHtrih Studio Lite HD  ·  BROWSER GRAPHICS EDITOR</text>
+</svg>

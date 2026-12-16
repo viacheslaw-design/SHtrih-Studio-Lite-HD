@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ШТРИХ Studio icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#211342"/>
+      <stop offset="0.56" stop-color="#111326"/>
+      <stop offset="1" stop-color="#071a2b"/>
+    </linearGradient>
+    <linearGradient id="border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d27cff"/>
+      <stop offset="0.55" stop-color="#8050f5"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="stroke1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2a0ff"/>
+      <stop offset="1" stop-color="#8b45f5"/>
+    </linearGradient>
+    <linearGradient id="stroke2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7a1ff"/>
+      <stop offset="1" stop-color="#9257f5"/>
+    </linearGradient>
+    <linearGradient id="stroke3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.24" cy="0.12" r="0.9">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#glow)"/>
+  <rect x="25.5" y="25.5" width="461" height="461" rx="110.5" fill="none" stroke="url(#border)" stroke-width="5" opacity=".95"/>
+  <g opacity=".35" filter="url(#soft)">
+    <path d="M145 359 C132 368 112 354 117 333 L162 151 C168 127 188 117 205 127 C220 136 219 151 214 170 L171 337 C166 356 156 365 145 359Z" fill="#a855f7"/>
+    <path d="M252 379 C236 388 216 374 222 350 L270 132 C275 109 297 101 314 111 C329 120 329 136 324 155 L278 354 C274 373 264 383 252 379Z" fill="#a855f7"/>
+    <path d="M355 359 C338 368 319 354 325 331 L371 155 C377 132 397 122 414 132 C430 141 429 157 424 176 L381 338 C376 357 366 365 355 359Z" fill="#22d3ee"/>
+  </g>
+  <g>
+    <path d="M145 359 C132 368 112 354 117 333 L162 151 C168 127 188 117 205 127 C220 136 219 151 214 170 L171 337 C166 356 156 365 145 359Z" fill="url(#stroke1)"/>
+    <path d="M252 379 C236 388 216 374 222 350 L270 132 C275 109 297 101 314 111 C329 120 329 136 324 155 L278 354 C274 373 264 383 252 379Z" fill="url(#stroke2)"/>
+    <path d="M355 359 C338 368 319 354 325 331 L371 155 C377 132 397 122 414 132 C430 141 429 157 424 176 L381 338 C376 357 366 365 355 359Z" fill="url(#stroke3)"/>
+  </g>
+  <path d="M171 145 C178 132 190 127 201 132" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="7" stroke-linecap="round"/>
+  <path d="M279 129 C287 116 300 113 311 118" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/>
+  <path d="M379 151 C387 137 399 133 411 138" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/>
+</svg>
