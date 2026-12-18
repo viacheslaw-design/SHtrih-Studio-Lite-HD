@@ -11,7 +11,7 @@
   <meta property="og:locale" content="ru_RU">
   <title>ШТРИХ Studio Lite HD — растровый редактор для браузера</title>
   <link rel="icon" type="image/png" sizes="32x32" href="brand-assets/icons/icon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="brand-assets/icons/icon-16.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="brand-assets/icons/icon-16.png">
   <style>
     :root {
       color-scheme: dark;
@@ -277,6 +277,45 @@
       .privacy-band { grid-template-columns: 1fr; }
       .footer-links { flex-wrap: wrap; gap: 12px; }
     }
+
+    /* Chat01 connection / v1.4.3 */
+    .brand img { display: block; max-width: 100%; height: auto; }
+    .nav-cta { flex-shrink: 0; white-space: nowrap; }
+    .hero-ai-link { color: var(--purple-bright); }
+    a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    .connect-panel { min-width: 0; margin-top: 18px; padding: clamp(22px, 4vw, 36px); border: 1px solid rgba(182,161,255,.23); border-radius: 24px; background: radial-gradient(ellipse at 96% 0%, rgba(120,220,232,.10), transparent 55%), linear-gradient(135deg, rgba(37,31,63,.89), rgba(15,17,29,.96)); box-shadow: inset 0 1px rgba(255,255,255,.06); }
+    .connect-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: center; gap: 24px 38px; }
+    .connect-heading h2 { margin: 0; font-size: clamp(25px, 3.4vw, 37px); line-height: 1.12; letter-spacing: -.04em; }
+    .connect-heading > div:first-child > p { max-width: 600px; margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .connect-action { min-width: 0; }
+    .connect-cta { width: 100%; min-height: 54px; padding: 12px 15px; text-align: center; line-height: 1.4; }
+    .connect-cta svg { flex: 0 0 16px; }
+    .partner-note { margin: 10px 0 0; color: #b5b1c8; font-size: 11px; line-height: 1.65; }
+    .connect-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 25px 0 0; padding: 0; list-style: none; }
+    .connect-steps li { display: flex; min-width: 0; gap: 12px; align-items: flex-start; padding: 17px 15px; border: 1px solid var(--line); border-radius: 15px; background: rgba(9,10,18,.35); }
+    .connect-number { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border: 1px solid rgba(182,161,255,.25); border-radius: 10px; background: rgba(154,124,255,.10); color: var(--purple-bright); font-size: 11px; font-weight: 800; }
+    .connect-steps h3 { margin: 0 0 6px; font-size: 13px; }
+    .connect-steps p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .connect-note { margin: 17px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .connect-note strong { color: #e7e3f7; }
+    .install-ai-note { margin: 20px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .install-ai-note a { color: var(--purple-bright); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+    @media (max-width: 860px) {
+      .connect-heading { grid-template-columns: 1fr; gap: 18px; }
+      .connect-action { max-width: 410px; }
+    }
+    @media (max-width: 760px) {
+      .nav { gap: 12px; }
+      .nav .brand { flex: 0 1 220px; }
+      .connect-steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .connect-panel { padding: 20px 16px; }
+      .connect-cta { padding: 12px 10px; gap: 7px; }
+      .connect-cta svg { flex-basis: 14px; width: 14px; }
+      .ai-visual { min-width: 0; }
+      .hero-grid, .split-panel { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
@@ -294,8 +333,8 @@
         <a href="#workflow">AI-инструменты</a>
         <a href="#install">Установка</a>
       </nav>
-      <a class="nav-cta" href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD/releases/tag/v1.4.2" target="_blank" rel="noopener">
-        Релиз v1.4.2
+      <a class="nav-cta" href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD/releases/latest" target="_blank" rel="noopener">
+        Релизы
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
       </a>
     </div>
@@ -305,15 +344,16 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> Публичная тестовая сборка · 1.4.2</div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Публичное тестирование · обновление 1.4.3</div>
           <h1>Твоя идея.<br><span class="gradient-text">Твой штрих.</span><br>Твой холст.</h1>
           <p class="hero-lead">Локальный растровый редактор для браузера. Рисуйте, собирайте композиции из слоёв, работайте с масками и фотографиями — без отдельной программы и обязательного сервера.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD/releases/download/v1.4.2/SHtrih-Studio-Lite-HD-v1.4.2-GitHub.zip">
+            <a class="button button-primary" href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD/releases/latest" aria-label="Скачать приложение из последнего опубликованного релиза GitHub">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
-              Скачать v1.4.2
+              Скачать приложение
             </a>
             <a class="button button-secondary" href="#features">Изучить возможности</a>
+            <a class="button button-secondary hero-ai-link" href="#connect-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></svg>Подключить AI</a>
           </div>
           <div class="hero-meta">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></svg> Расширение Chromium · MV3</span>
@@ -448,7 +488,7 @@
             <p>Интеграция Chat01 предусмотрена как отдельный, запускаемый пользователем сценарий. Подготовка входов происходит локально, а результат можно просмотреть и вручную применить в проекте.</p>
             <ul class="check-list">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>Пять сценариев: создание, эскиз, редактирование фото, точная ретушь и объединение изображений.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>Режим «Авто» для пропорций учитывает тип задачи и не растягивает исходное изображение локально.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>В версии 1.4.3 режим «Авто» для пропорций выбран по умолчанию в новых проектах. При необходимости формат можно задать вручную.</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>AI-оригиналы и применение результата отделены от обычного сохранения проекта.</span></li>
             </ul>
             <div class="privacy-band">
@@ -457,6 +497,29 @@
             </div>
           </div>
         </div>
+        <section class="connect-panel" id="connect-ai" aria-labelledby="connect-title">
+          <div class="connect-heading">
+            <div>
+              <div class="section-kicker">ШТРИХ Studio Lite HD × Chat01</div>
+              <h2 id="connect-title">Подключите <span class="gradient-text">возможности AI.</span></h2>
+              <p>Для генерации изображений, AI-редактирования и ретуши нужен личный API-ключ Chat01. Обычные инструменты ШТРИХ работают без аккаунта.</p>
+            </div>
+            <div class="connect-action">
+              <a class="button button-primary connect-cta" href="https://chat01.ai/?ref=88wZvc6X" target="_blank" rel="noopener noreferrer sponsored">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9 2 2-2 2m-3 0 2 2m-5 1 2 2"/></svg>
+                Зарегистрироваться в Chat01
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+              <p class="partner-note">Партнёрская ссылка: за регистрацию нового пользователя по ней автор ШТРИХ может получить 10 кредитов Chat01.</p>
+            </div>
+          </div>
+          <ol class="connect-steps">
+            <li><span class="connect-number" aria-hidden="true">01</span><div><h3>Создайте аккаунт</h3><p>Перейдите по кнопке выше и зарегистрируйтесь в Chat01.</p></div></li>
+            <li><span class="connect-number" aria-hidden="true">02</span><div><h3>Получите API-ключ</h3><p>В личном кабинете Chat01 получите свой персональный ключ.</p></div></li>
+            <li><span class="connect-number" aria-hidden="true">03</span><div><h3>Подключите ШТРИХ</h3><p>В AI-панели откройте «Параметры подключения», введите ключ и проверьте связь.</p></div></li>
+          </ol>
+          <p class="connect-note"><strong>Уже есть ключ?</strong> Повторная регистрация не нужна. Используйте свой существующий ключ. Условия доступа и расходования кредитов определяет Chat01. Не публикуйте API-ключ в открытом доступе.</p>
+        </section>
       </div>
     </section>
 
@@ -470,11 +533,12 @@
           <p class="section-lead">ШТРИХ Studio Lite HD распространяется как распаковываемое браузерное расширение. Один раз добавьте папку в браузер — и открывайте редактор с панели расширений.</p>
         </div>
         <div class="install-grid">
-          <article class="install-step"><h3>Скачайте архив</h3><p>Загрузите ZIP версии 1.4.2 по кнопке ниже и распакуйте его в постоянную папку на компьютере.</p></article>
+          <article class="install-step"><h3>Скачайте архив</h3><p>Откройте последний опубликованный релиз, скачайте ZIP приложения из раздела Assets и распакуйте его в постоянную папку.</p></article>
           <article class="install-step"><h3>Откройте расширения</h3><p>Перейдите на страницу расширений вашего браузера: Chrome, Brave или Microsoft Edge.</p></article>
           <article class="install-step"><h3>Включите режим разработчика</h3><p>Активируйте Developer mode и нажмите «Загрузить распакованное» / Load unpacked.</p></article>
           <article class="install-step"><h3>Выберите папку</h3><p>Укажите распакованную папку, внутри которой находится файл <code>manifest.json</code>. Нажмите значок ШТРИХ.</p></article>
         </div>
+        <p class="install-ai-note">Хотите использовать AI после установки? <a href="#connect-ai">Получите личный API-ключ Chat01 →</a></p>
         <div class="browser-chips" aria-label="Целевые браузеры">
           <span class="browser-chip"><b>Chrome</b> <span>chrome://extensions</span></span>
           <span class="browser-chip"><b>Brave</b> <span>brave://extensions</span></span>
@@ -482,7 +546,7 @@
         </div>
         <div class="notice">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
-          <p><strong>Важно о версии 1.4.2.</strong> Это предварительная сборка для публичного тестирования. Полная приёмка расширения в настоящем Chromium/MV3 и проверка live-интеграции Chat01 не завершены; совместимость с конкретными версиями браузеров не сертифицирована. Сохраняйте резервные копии важных проектов.</p>
+          <p><strong>Важно о тестовой сборке.</strong> Это предварительная сборка для публичного тестирования. Полная приёмка расширения в настоящем Chromium/MV3 и проверка live-интеграции Chat01 не завершены; совместимость с конкретными версиями браузеров не сертифицирована. Сохраняйте резервные копии важных проектов.</p>
         </div>
       </div>
     </section>
@@ -491,17 +555,17 @@
       <div class="container">
         <div class="release-card">
           <div class="release-copy">
-            <div class="release-label">Текущая версия <span>v1.4.2</span></div>
+            <div class="release-label">Обновление <span>v1.4.3</span></div>
             <h2>Попробуй ШТРИХ Studio.</h2>
-            <p>Скачайте тестовую сборку, изучите исходный код или посмотрите описание релиза. Обновления и история версий публикуются в GitHub.</p>
+            <p>В обновлении 1.4.3 — режим «Авто» по умолчанию и удобное подключение Chat01. Кнопка скачивания открывает последний опубликованный релиз GitHub: выберите ZIP приложения в разделе Assets.</p>
           </div>
           <div class="release-actions">
-            <a class="button button-primary" href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD/releases/download/v1.4.2/SHtrih-Studio-Lite-HD-v1.4.2-GitHub.zip">
+            <a class="button button-primary" href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD/releases/latest" aria-label="Скачать приложение из последнего опубликованного релиза GitHub">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
               Скачать приложение
             </a>
             <a class="button button-secondary" href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD" target="_blank" rel="noopener">Открыть GitHub</a>
-            <small>ZIP · 172 КБ · версия 1.4.2</small>
+            <small>ZIP · версия указана в релизе GitHub</small>
           </div>
         </div>
       </div>
@@ -511,13 +575,15 @@
   <footer class="footer">
     <div class="container footer-inner">
             <div class="footer-brand"><img src="brand-assets/icons/shtrih-icon.svg" alt="" width="24" height="24"><span>ШТРИХ STUDIO LITE HD</span></div>
-      <div class="footer-note">Предварительная сборка · 2026 · Без встроенной аналитики</div>
+      <div class="footer-note">Предварительная сборка · 2026 · Локальный редактор</div>
       <div class="footer-links">
         <a href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/viacheslaw-design/SHtrih-Studio-Lite-HD/releases" target="_blank" rel="noopener">Релизы</a>
+        <a href="#connect-ai">Подключить AI</a>
         <a href="#top">Наверх ↑</a>
       </div>
     </div>
   </footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
